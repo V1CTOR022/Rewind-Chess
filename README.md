@@ -36,6 +36,10 @@ Para gerar a versão final:
 npm run build
 ```
 
+## Publicar
+
+O projeto é um site estático e funciona em qualquer hospedagem. No Vercel basta importar o repositório: ele reconhece o Vite sozinho e publica de novo a cada envio para a branch `main`.
+
 ## Como a análise funciona
 
 O Stockfish roda dentro de um Web Worker, usando a versão lite de uma thread do [Stockfish.js](https://github.com/nmrugg/stockfish.js), que não exige nenhuma configuração especial do servidor. Cada posição da partida é analisada na profundidade 14 e a nota é convertida para a chance de vitória das brancas, com a mesma curva usada pelo Lichess.
