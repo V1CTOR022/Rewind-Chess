@@ -6,6 +6,7 @@ Este é um projeto de portfólio, feito para estudar como funciona uma revisão 
 
 ## O que já funciona
 
+- Página inicial com a apresentação do projeto e uma partida de exemplo
 - Leitura de partidas em PGN
 - Tabuleiro com navegação pelos lances (botões e setas do teclado)
 - Lista de lances clicável
