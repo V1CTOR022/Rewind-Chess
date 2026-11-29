@@ -15,6 +15,10 @@ export type Partida = {
   lances: Lance[]
 }
 
+export function partidaVazia(): Partida {
+  return { cabecalho: {}, fenInicial: new Chess().fen(), lances: [] }
+}
+
 export function lerPgn(texto: string): Partida {
   const jogo = new Chess()
   jogo.loadPgn(texto.trim())

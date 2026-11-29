@@ -9,9 +9,11 @@ export function useAnalise(partida: Partida) {
   const total = partida.lances.length + 1
 
   useEffect(() => {
+    setAvaliacoes([])
+    if (partida.lances.length === 0) return
+
     let cancelada = false
     const motor = new Motor()
-    setAvaliacoes([])
 
     analisarPartida(
       partida,
