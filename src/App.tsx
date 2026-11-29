@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import { BarraAvaliacao } from './componentes/BarraAvaliacao'
 import { ListaLances } from './componentes/ListaLances'
 import { Tabuleiro } from './componentes/Tabuleiro'
+import { useAnalise } from './hooks/useAnalise'
 import { partidaExemplo } from './partida/exemplo'
 import { lerPgn } from './partida/lerPgn'
 import type { Partida } from './partida/lerPgn'
+import { chanceDasBrancas, textoAvaliacao } from './revisao/chanceDeVitoria'
 
 export default function App() {
   const [texto, setTexto] = useState(partidaExemplo)
@@ -12,7 +15,13 @@ export default function App() {
   const [virado, setVirado] = useState(false)
   const [erro, setErro] = useState('')
 
+  const { avaliacoes, feitas, total: totalPosicoes } = useAnalise(partida)
+
   const total = partida.lances.length
+  const avaliacaoAtual = avaliacoes[atual]
+  const chance = avaliacaoAtual ? chanceDasBrancas(avaliacaoAtual) : null
+  const textoNota = avaliacaoAtual ? textoAvaliacao(avaliacaoAtual) : '...'
+  const analiseCompleta = feitas === totalPosicoes
   const lanceAtual = atual > 0 ? partida.lances[atual - 1] : undefined
   const fen = lanceAtual ? lanceAtual.fen : partida.fenInicial
 
@@ -61,11 +70,14 @@ export default function App() {
       <div className="conteudo">
         <section className="coluna-tabuleiro">
           <div className="jogador">{virado ? brancas : pretas}</div>
-          <Tabuleiro
-            fen={fen}
-            virado={virado}
-            ultimoLance={lanceAtual && { de: lanceAtual.de, para: lanceAtual.para }}
-          />
+          <div className="tabuleiro-com-barra">
+            <BarraAvaliacao chance={chance} texto={textoNota} virado={virado} />
+            <Tabuleiro
+              fen={fen}
+              virado={virado}
+              ultimoLance={lanceAtual && { de: lanceAtual.de, para: lanceAtual.para }}
+            />
+          </div>
           <div className="jogador">{virado ? pretas : brancas}</div>
 
           <div className="controles">
@@ -89,6 +101,21 @@ export default function App() {
         </section>
 
         <aside className="coluna-lateral">
+          <div className="analise">
+            <div className="analise-texto">
+              <span>{analiseCompleta ? 'Análise concluída' : 'Analisando a partida...'}</span>
+              <span>
+                {feitas} / {totalPosicoes}
+              </span>
+            </div>
+            <div className="analise-trilho">
+              <div
+                className="analise-preenchimento"
+                style={{ width: `${(feitas / totalPosicoes) * 100}%` }}
+              />
+            </div>
+          </div>
+
           <ListaLances lances={partida.lances} atual={atual} aoEscolher={ir} />
 
           <label className="campo" htmlFor="pgn">

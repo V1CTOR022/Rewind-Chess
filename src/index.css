@@ -53,7 +53,70 @@ button {
   align-items: start;
 }
 
+.tabuleiro-com-barra {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.barra-avaliacao {
+  position: relative;
+  flex: 0 0 28px;
+  overflow: hidden;
+  background: #27272a;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+
+.barra-brancas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--texto);
+  transition: height 0.35s ease;
+}
+
+.barra-rotulo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.analise {
+  padding: 10px 12px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.analise-texto {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.analise-trilho {
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: var(--borda);
+  border-radius: 999px;
+}
+
+.analise-preenchimento {
+  height: 100%;
+  background: var(--texto);
+  transition: width 0.25s ease;
+}
+
 .tabuleiro {
+  flex: 1;
+  min-width: 0;
   width: 100%;
   border-radius: 6px;
   overflow: hidden;
