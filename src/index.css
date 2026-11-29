@@ -33,16 +33,186 @@ button {
 }
 
 .topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin-bottom: 28px;
 }
 
 .topo h1 {
-  font-size: 28px;
+  font-size: 24px;
   letter-spacing: -0.02em;
 }
 
-.topo p {
-  margin-top: 4px;
+.voltar {
+  padding: 8px 14px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.voltar:hover {
+  border-color: var(--texto);
+}
+
+.inicio {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.inicio-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.marca {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.inicio-nav a,
+.rodape a {
+  color: var(--suave);
+  text-decoration: none;
+}
+
+.inicio-nav a:hover,
+.rodape a:hover {
+  color: var(--texto);
+}
+
+.heroi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 56px;
+  align-items: center;
+  padding: 56px 0 72px;
+}
+
+.heroi-texto h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.heroi-texto p {
+  max-width: 480px;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--suave);
+}
+
+.heroi-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.heroi-botoes button {
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.secundario {
+  background: transparent;
+  border: 1px solid var(--borda);
+}
+
+.secundario:hover {
+  border-color: var(--texto);
+}
+
+.heroi-previa {
+  pointer-events: none;
+}
+
+.legenda {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.secao {
+  padding: 40px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.secao h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.passo {
+  padding: 22px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+}
+
+.passo-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--texto);
+  color: var(--fundo);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.passo h3 {
+  margin-top: 14px;
+  font-size: 17px;
+}
+
+.passo p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--suave);
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas li {
+  padding: 8px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--suave);
+}
+
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 28px;
+  border-top: 1px solid var(--borda);
+  font-size: 13px;
   color: var(--suave);
 }
 
@@ -246,6 +416,16 @@ textarea:focus {
 
 @media (max-width: 820px) {
   .conteudo {
+    grid-template-columns: 1fr;
+  }
+
+  .heroi {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 32px 0 48px;
+  }
+
+  .passos {
     grid-template-columns: 1fr;
   }
 }
